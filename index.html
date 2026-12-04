@@ -379,7 +379,7 @@ main section{scroll-margin-top:22px}.section{padding:79px 0}.section h2{font-siz
 <div class="chat-banner"><span class="chat-avatar" aria-hidden="true">✦</span><div><p class="chat-title" id="chat-title">Starwalt Assistant</p><p class="chat-mode" id="chat-mode">Website help</p></div><button type="button" id="chat-close" aria-label="Close chat">×</button></div>
 <div id="chat-log" role="log" aria-label="Conversation" tabindex="0"><p class="chat-message">Hi! Ask me where to track expenses, find a calculator, or read a finance guide.</p></div>
 <div class="chat-prompts" role="group" aria-label="Quick prompts">
-<button type="button">Track expenses</button><button type="button">Plan a savings goal</button><button type="button">Calculate EMI</button>
+<button type="button">Track expenses</button><button type="button">Plan a savings goal</button><button type="button">Calculate EMI</button><button type="button">Build a fintech website</button>
 </div>
 <p id="chat-status" role="status"></p>
 <form id="chat-form" aria-label="Send a message">
@@ -975,6 +975,7 @@ else window.addEventListener('resize', drawChart);
   const status = get('chat-status');
   const send = get('chat-send');
   const topics = [
+    {match:/\b(?:build|create|develop|quote|project)\b.*\b(?:fintech|website|calculator|tracker)\b|\b(?:fintech|website)\b.*\b(?:project|quote)\b/i, text:'Use the fintech project enquiry link in the contact section to share what you want to build and your target launch date.', target:'contact', link:'Find the project enquiry link'},
     {match:/bill|expense|household|csv|overdue|track.*spend/i, text:'Open the Household Expense Tracker, choose a month, and enter your estimates and actuals. Use Bill schedule to review due dates, or Download month (CSV) to export expenses.', target:'expense-tracker', link:'Open Household Expense Tracker'},
     {match:/\bemi\b|loan|mortgage/i, text:'Enter the loan amount, annual interest rate, and loan term in the EMI calculator to estimate the monthly payment.', target:'emi-calculator', link:'Open EMI calculator'},
     {match:/saving|savings|goal|target/i, text:'Enter the target amount, what you already have saved, and how many months you have. The planner estimates the monthly amount to set aside.', target:'goal-planner', link:'Open Savings goal planner'},
