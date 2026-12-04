@@ -369,7 +369,7 @@ main section{scroll-margin-top:22px}.section{padding:79px 0}.section h2{font-siz
 <iframe class="expense-frame" id="expense-frame" src="./expense-tracker.html?v=dd07bad" title="Household expense tracker form" loading="lazy"></iframe>
 </section>
 <section id="contact" class="contact">
-<div class="wrap"><div><h2>Contact Starwalt Fintech</h2><p>Ask about a guide or suggest a topic.</p><p><a class="text-link" href="mailto:starwaltcompany@gmail.com?subject=Fintech%20website%20project&amp;body=Business%20or%20organisation%3A%0D%0AWhat%20you%20want%20to%20build%3A%0D%0ATarget%20launch%20date%20(if%20known)%3A%0D%0A">Enquire about a fintech website</a></p></div><a class="button" href="mailto:starwaltcompany@gmail.com">Email Starwalt Fintech</a></div>
+<div class="wrap"><div><h2>Contact Starwalt Fintech</h2><p>Ask about a guide or suggest a topic.</p><p><a id="fintech-project-email" class="text-link" href="mailto:starwaltcompany@gmail.com?subject=Fintech%20website%20project&amp;body=Business%20or%20organisation%3A%0D%0AWhat%20you%20want%20to%20build%3A%0D%0ATarget%20launch%20date%20(if%20known)%3A%0D%0A">Enquire about a fintech website</a></p></div><a class="button" href="mailto:starwaltcompany@gmail.com">Email Starwalt Fintech</a></div>
 </section>
 </main>
 <footer class="dark"><div class="wrap"><span>Starwalt Fintech · Personal finance education</span><span><a href="https://github.com/Starwalt-Fintech">GitHub</a><a href="https://x.com/starwaltcompany">X</a></span></div></footer>
@@ -975,7 +975,7 @@ else window.addEventListener('resize', drawChart);
   const status = get('chat-status');
   const send = get('chat-send');
   const topics = [
-    {match:/\b(?:build|create|develop|quote|project)\b.*\b(?:fintech|website|calculator|tracker)\b|\b(?:fintech|website)\b.*\b(?:project|quote)\b/i, text:'Use the fintech project enquiry link in the contact section to share what you want to build and your target launch date.', target:'contact', link:'Find the project enquiry link'},
+    {match:/\b(?:build|create|develop|quote|project)\b.*\b(?:fintech|website|calculator|tracker)\b|\b(?:fintech|website)\b.*\b(?:project|quote)\b/i, text:'Open a draft email to share what you want to build and your target launch date.', target:'contact', email:true, link:'Open project email'},
     {match:/bill|expense|household|csv|overdue|track.*spend/i, text:'Open the Household Expense Tracker, choose a month, and enter your estimates and actuals. Use Bill schedule to review due dates, or Download month (CSV) to export expenses.', target:'expense-tracker', link:'Open Household Expense Tracker'},
     {match:/\bemi\b|loan|mortgage/i, text:'Enter the loan amount, annual interest rate, and loan term in the EMI calculator to estimate the monthly payment.', target:'emi-calculator', link:'Open EMI calculator'},
     {match:/saving|savings|goal|target/i, text:'Enter the target amount, what you already have saved, and how many months you have. The planner estimates the monthly amount to set aside.', target:'goal-planner', link:'Open Savings goal planner'},
@@ -1009,7 +1009,7 @@ else window.addEventListener('resize', drawChart);
     bubble.textContent = text;
     if (topic) {
       const link = document.createElement('a');
-      link.href = '#' + topic.target;
+      link.href = topic.email ? (get('fintech-project-email')?.href || '#contact') : '#' + topic.target;
       link.textContent = topic.link;
       link.addEventListener('click', () => setOpen(false));
       bubble.append(link);
